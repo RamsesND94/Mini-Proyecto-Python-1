@@ -1,0 +1,22 @@
+def securepassword(contra):
+    errores = []
+    if len(contra) < 8:
+        errores.append("Debe contener al menos 8 digitos")
+    if not any(c.isupper() for c in contra):
+        errores.append("La contraseña debe contener al menos una letra mayúscula")
+    if not any(c.islower() for c in contra):
+        errores.append("La contraseña debe contener al menos una letra minúscula")
+    if not any(c.isdigit() for c in contra):
+        errores.append("La contraseña debe contener al menos un número")
+    
+    if errores:
+        print("Contraseña inválida:")
+        for e in errores:
+            print("-", e)
+        return False
+    else:
+        print("Contraseña válida ✅")
+        return True
+    
+contra = input("Ingrese una contraseña\n")
+securepassword(contra)    

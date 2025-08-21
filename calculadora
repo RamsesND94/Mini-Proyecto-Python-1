@@ -1,0 +1,54 @@
+#Calculadora
+import time
+def sumar (num1 = None,num2 = None):
+    if num1 == None or num2 == None:
+        print("Ingrese un numero valido")
+        return
+    return num1 + num2
+
+def restar (num1 = None, num2 = None):
+    if num1 == None or num2 == None:
+        print("Ingrese un numero valido")
+        return
+    return num1 - num2
+
+def multiplicar (num1 = None, num2 = None):
+    if num1 == None or num2 == None:
+        print("Ingrese un numero valido")
+        return
+    return num1 * num2
+
+def dividir (num1 = None, num2 = None):
+    if num1 == None or num2 == None:
+        print("Ingrese un numero valido")
+        return
+    return num1 / num2
+i = 1
+while i != 5:
+    print("***Calculadora***\n")
+    #print(f"Elija una de las opciones:\n\n1) Sumar\n2) Restar\n3) Multiplicar\n4) Dividir\n5) Salir")
+    i = int(input("Elija una de las opciones:\n\n1) Sumar\n2) Restar\n3) Multiplicar\n4) Dividir\n5) Salir\n\n"))
+    if i == 1:
+        num1 = int(input("Escriba un numero\n"))
+        num2 = int(input("Escriba el segundo numero\n"))
+        resultado = sumar(num1, num2)
+        print(f"El resultado es {resultado}")
+    elif i == 2:
+        num1 = int(input("Escriba un numero\n"))
+        num2 = int(input("Escriba el segundo numero\n"))
+        resultado = restar(num1, num2)
+        print(f"El resultado es {resultado}")
+    elif i == 3:
+        num1 = int(input("Escriba un numero\n"))
+        num2 = int(input("Escriba el segundo numero\n"))
+        resultado = multiplicar(num1, num2)
+        print(f"El resultado es {resultado}")
+    elif i == 4:
+        num1 = float(input("Escriba un numero\n"))
+        num2 = float(input("Escriba el segundo numero\n"))
+        resultado = dividir(num1, num2)
+        print(f"El resultado es {resultado}")
+    else:
+        print("Adios")
+        i = 5
+    time.sleep(3)

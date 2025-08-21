@@ -1,0 +1,65 @@
+import time
+def cons_saldo(saldo):
+    print("Su saldo es de: ", saldo)
+    return saldo
+def depositar(saldo):
+    try:
+        monto = int(input("Cuanto desea depositar? \n"))
+    except ValueError:
+        print("Ingrese un numero valido")
+        time.sleep(1)
+    if monto > 0:
+        saldo += monto
+    else:
+        print("Ingrese un numero valido")
+    cons_saldo(saldo)
+    return saldo
+def retirar(saldo):
+    try:
+        retiro = int(input("Cuanto desea retirar? \n"))
+    except ValueError:
+        print("Ingrese un numero valido")
+        time.sleep(1)
+    if retiro > 0:
+        if retiro > saldo:
+            print("No tiene suficientes fondos")
+        else:
+            saldo -= retiro
+    else:
+        print("Ingrese un numero valido")
+    cons_saldo(saldo)
+    return saldo
+def salir():
+    print("Hasta pronto")
+saldo = 100000
+opcion = 0
+while opcion != 4:
+    print("---Menu---\n\n")
+    print("1) Consultar saldo\n")
+    print("2) Depositar\n")
+    print("3) Retirar\n")
+    print("4) Salir\n\n\n")
+    try:
+        opcion = int(input("Que desea realizar?\n"))
+    except ValueError:
+        print("Ingrese un numero valido")
+        time.sleep(1)
+        continue
+    if opcion == 1:
+        saldo = cons_saldo(saldo)
+        time.sleep(3)
+    elif opcion == 2: 
+        saldo = depositar(saldo)
+        time.sleep(3)
+    elif opcion == 3:
+        saldo = retirar(saldo)
+        time.sleep(3)
+    elif opcion == 4:
+        salir()
+        time.sleep(3)
+    else:
+        print("Opcion invalida")
+        time.sleep(3)
+
+
+
